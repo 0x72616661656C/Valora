@@ -24,10 +24,9 @@ type AdminCommandCenterProps = {
 };
 
 function getWsUrl(): string {
-  const host = window.location.hostname;
   const protocol = window.location.protocol === "https:" ? "wss" : "ws";
-  const port = process.env.NEXT_PUBLIC_WS_PORT ?? "3001";
-  return `${protocol}://${host}:${port}`;
+  const wsHost = process.env.NEXT_PUBLIC_WS_HOST ?? "valora-ws.rafaew.tech";
+  return `${protocol}://${wsHost}`;
 }
 
 export function AdminCommandCenter({
